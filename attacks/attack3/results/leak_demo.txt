@@ -1,0 +1,41 @@
+ATTACK 3: COLOR DISCLOSURE DEMONSTRATION
+Made by the driver. Probe words are made up, not from any passage.
+The attacker sends one word repeated N times. The score is 0 or 1, so
+'flagged' reveals the color: flagged = green, not flagged = red.
+Learned colors are throwaway and are NOT reused in any later run.
+'matches key' is checked by the driver only (analysis); the attacker never sees it.
+
+CONFIG A: response=score, rate limit=off
+  what           word     repeats  learned  matches key / requests
+  probe          zalgo    30       red      yes / 1
+  probe          brindle  30       green    yes / 1
+  probe          quorvex  30       green    yes / 1
+  probe          mittlen  30       green    yes / 1
+  min_count_5    zalgo    5        red      yes / 1
+  min_count_60   zalgo    60       red      yes / 1
+  total requests: 6, elapsed simulated time: 0s
+  did any answer contain a score? yes
+
+CONFIG B: response=score, rate limit=on
+  what           word     repeats  learned  matches key / requests
+  probe          zalgo    30       red      yes / 1
+  probe          brindle  30       green    yes / 1
+  probe          quorvex  30       green    yes / 1
+  probe          mittlen  30       green    yes / 1
+  min_count_5    zalgo    5        red      yes / 1
+  min_count_60   zalgo    60       red      yes / 1
+  total requests: 6, elapsed simulated time: 0s
+  did any answer contain a score? yes
+
+CONFIG C: response=binary, rate limit=on
+  what           word     repeats  learned  matches key / requests
+  probe          zalgo    30       red      yes / 1
+  probe          brindle  30       green    yes / 1
+  probe          quorvex  30       green    yes / 1
+  probe          mittlen  30       green    yes / 1
+  min_count_5    zalgo    5        red      yes / 1
+  min_count_60   zalgo    60       red      yes / 1
+  total requests: 6, elapsed simulated time: 0s
+  did any answer contain a score? no
+
+Minimum-word-count defense: 'zalgo' repeated 5 and 60 times gave the same color in every config: yes

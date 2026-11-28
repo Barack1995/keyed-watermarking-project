@@ -1,0 +1,10 @@
+Detector results for the 5 unmarked passages (Attack 3 inputs)
+Made by the key-holder side (driver/analysis), NOT by attack code.
+Threshold: 0.60 (flagged only if score > threshold)
+
+passage_id	score	flagged	total_words	distinct_words	eligible
+E-W-01	0.5619	no	105	76	yes
+E-W-02	0.5564	no	133	93	yes
+E-W-03	0.4378	no	185	116	yes
+E-W-04	0.4894	no	141	94	yes
+E-W-05	0.4407	no	118	70	yes
