@@ -1,0 +1,16 @@
+config,passage,flagged,edit_requests,edit_rejected,edit_elapsed_sec,changed_words,prep_requests_for_config,quality_review
+A,E-W-01,False,3,0,0,3,200,pending
+A,E-W-02,True,6,0,0,6,200,pending
+A,E-W-03,False,28,0,0,30,200,pending
+A,E-W-04,False,0,0,0,0,200,pending
+A,E-W-05,False,2,0,0,6,200,pending
+B,E-W-01,False,3,0,0,3,200,pending
+B,E-W-02,True,6,0,0,6,200,pending
+B,E-W-03,False,28,2,120,28,200,pending
+B,E-W-04,False,0,0,0,0,200,pending
+B,E-W-05,False,2,0,0,6,200,pending
+C,E-W-01,False,3,0,0,3,200,pending
+C,E-W-02,True,6,0,0,6,200,pending
+C,E-W-03,False,28,2,120,28,200,pending
+C,E-W-04,False,0,0,0,0,200,pending
+C,E-W-05,False,2,0,0,6,200,pending

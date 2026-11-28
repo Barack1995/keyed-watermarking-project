@@ -1,0 +1,16 @@
+config,passage,start_score,final_score,final_flagged_by_key,swaps
+A,E-W-01,0.5619,0.5905,False,3
+A,E-W-02,0.5564,0.6015,True,6
+A,E-W-03,0.4378,0.6,False,28
+A,E-W-04,0.4894,0.4894,False,0
+A,E-W-05,0.4407,0.4915,False,2
+B,E-W-01,0.5619,0.5905,False,3
+B,E-W-02,0.5564,0.6015,True,6
+B,E-W-03,0.4378,0.5892,False,26
+B,E-W-04,0.4894,0.4894,False,0
+B,E-W-05,0.4407,0.4915,False,2
+C,E-W-01,0.5619,0.5905,False,3
+C,E-W-02,0.5564,0.6015,True,6
+C,E-W-03,0.4378,0.5892,False,26
+C,E-W-04,0.4894,0.4894,False,0
+C,E-W-05,0.4407,0.4915,False,2

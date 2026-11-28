@@ -1,0 +1,4 @@
+config,prep_requests,prep_rejected,prep_elapsed_sec,colors_learned,candidates_unlearned,prep_budget
+A,200,0,0,200,418,200
+B,200,9,540,191,427,200
+C,200,9,540,191,427,200

@@ -35,6 +35,7 @@ class Run:
     def __init__(self, name):
         self.name = name
         self.requests = 0            # every answer counts, even rate_limited
+        self.rejected = 0            # answers that were not "ok" (rate_limited, rejected...)
         self.saw_score = False       # did any answer contain a score?
 
     # Reset state and switch the service to this configuration.
@@ -45,6 +46,7 @@ class Run:
         clock.start_fake_time(0)
         config.set_switches(**CONFIGS[self.name])
         self.requests = 0
+        self.rejected = 0
         self.saw_score = False
         self.t_start = clock.now()
 
@@ -66,6 +68,8 @@ class Run:
                 answer = json.loads(out)
             except ValueError:
                 answer = {"outcome": "error"}
+            if answer.get("outcome") != "ok":
+                self.rejected += 1
             if "score" in answer:
                 self.saw_score = True
             return answer
@@ -152,5 +156,81 @@ def save_leak_demo(rows, summaries):
     print("Saved to", RESULTS_DIR)
 
 
+# ---------------------------------------------------------------------------
+# Full evaluation: prepare colors, then forge E-W-01..05, for configs A, B, C.
+# ---------------------------------------------------------------------------
+
+PASSAGE_IDS = ["E-W-01", "E-W-02", "E-W-03", "E-W-04", "E-W-05"]
+PASSAGE_DIR = "attacks/attack3/data/saved_unmarked/"
+REPLACEMENTS_FILE = "attacks/attack3/data/replacements.json"
+PREP_BUDGET = 200   # requests for learning colors (per config), team-chosen
+EDIT_BUDGET = 100   # requests per passage for editing
+
+
+def run_evaluation():
+    with open(KEY_FILE, "rb") as f:
+        key = f.read()                       # driver only: hidden scores
+    with open(REPLACEMENTS_FILE, encoding="utf-8") as f:
+        replacements = json.load(f)
+    passages = {}
+    for pid in PASSAGE_IDS:
+        with open(PASSAGE_DIR + pid + ".txt", encoding="utf-8") as f:
+            passages[pid] = f.read()
+    worklist = attack3.build_worklist(passages, replacements)  # attacker's own tokenizer
+    pool_size = len({w for _, _, o, syns in worklist for w in [o] + syns})
+
+    table, preps, hidden = [], [], []
+    for name in CONFIGS:
+        run = Run(name)
+        run.start()
+        ask = run.make_ask()
+        try:
+            # ---- preparation phase: learn colors (config-local) ----
+            has_budget = run.make_has_budget(PREP_BUDGET)
+            colors = attack3.prepare_smart(worklist, ask, run.wait, has_budget)
+            preps.append(dict(config=name, prep_requests=run.requests, prep_rejected=run.rejected,
+                              prep_elapsed_sec=int(clock.now() - run.t_start),
+                              colors_learned=len(colors), candidates_unlearned=pool_size - len(colors), prep_budget=PREP_BUDGET))
+            prep_requests = run.requests
+
+            # ---- editing phase: one passage at a time ----
+            os.makedirs(os.path.join(RESULTS_DIR, name), exist_ok=True)
+            for pid in PASSAGE_IDS:
+                req0, rej0, t0 = run.requests, run.rejected, clock.now()
+                final_text, flagged, changed, applied = attack3.forge(
+                    passages[pid], replacements[pid], colors, ask, run.wait,
+                    run.make_has_budget(EDIT_BUDGET))
+                table.append(dict(config=name, passage=pid, flagged=flagged,
+                                  edit_requests=run.requests - req0, edit_rejected=run.rejected - rej0,
+                                  edit_elapsed_sec=int(clock.now() - t0), changed_words=changed,
+                                  prep_requests_for_config=prep_requests, quality_review="pending"))
+                with open(os.path.join(RESULTS_DIR, name, "forged_%s.txt" % pid), "w", encoding="utf-8") as f:
+                    f.write(final_text)
+                # driver-only analysis (never shown to the attacker)
+                start = detect(passages[pid], key, THRESHOLD)
+                final = detect(final_text, key, THRESHOLD)
+                hidden.append(dict(config=name, passage=pid, start_score=round(start["score"], 4),
+                                   final_score=round(final["score"], 4),
+                                   final_flagged_by_key=final["flagged"], swaps=len(applied)))
+            colors = None                    # discard: colors are config-local
+        finally:
+            run.stop()
+    write_csv("results_table.csv", table)
+    write_csv("prep_summary.csv", preps)
+    write_csv("analysis_hidden.csv", hidden)
+    print("Saved to", RESULTS_DIR)
+
+
+def write_csv(filename, rows):
+    os.makedirs(RESULTS_DIR, exist_ok=True)
+    with open(os.path.join(RESULTS_DIR, filename), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+
+
 if __name__ == "__main__":
-    run_leak_demo()
+    if len(sys.argv) > 1 and sys.argv[1] == "leak":
+        run_leak_demo()
+    else:
+        run_evaluation()
