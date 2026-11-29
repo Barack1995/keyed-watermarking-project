@@ -9,7 +9,7 @@
 #   - never touches the service, its logs, or the clock
 #   - still bound by meaning: only the vetted synonyms in replacements.json
 #
-# Run from the project root:  python attacks/attack2.py
+# Run from the project root:  python attacks/attack2/attack2.py
 
 import csv
 import json
@@ -18,7 +18,7 @@ import re
 import sys
 import unicodedata
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
 from watermark.color import word_color, GREEN  # noqa: E402
