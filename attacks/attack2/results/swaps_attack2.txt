@@ -1,0 +1,20 @@
+E-W-01: no beneficial swaps remain
+  neat->tidyx1, real->actualx1, ran->racedx1
+E-W-02: ok
+  arrived->camex1, lived->dwelledx1, affection->tendernessx1, feels->sensesx1, earnestly->intentlyx1, brought->visitedx1
+E-W-03: no beneficial swaps remain
+  turnkeys->jailersx2, expressed->showedx2, room->chamberx1, awaking->wakingx1, dream->reveriex1, wretched->miserablex1, surrounded->ringedx1, gaolers->jailersx1, awoke->wokex1, understanding->awarenessx1, particulars->specificsx1, happened->transpiredx1, felt->sensedx1, misfortune->calamityx1, overwhelmed->swampedx1, looked->glancedx1, windows->casementsx1, groaned->moanedx1, disturbed->wokex1, sleeping->dozingx1, chair->seatx1, hired->engagedx1, countenance->visagex1, lines->wrinklesx1, face->visagex1, hard->sternx1, addressed->spokex1, sufferings->tormentsx1
+E-W-04: no beneficial swaps remain
+  chance->occurx1, involved->entangledx1, affair->matterx1, notion->ideax1, secret->covertx1, important->crucialx1, rubbing->wringingx1, hands->palmsx1, grown->swelledx1
+E-W-05: no beneficial swaps remain
+  tick->mitex4, mighty->awfulx2, small->littlex1, satisfied->contentx1, reckon->supposex1, early->youngx1, sell->tradex1, plenty->loadsx1, night->eveningx1, anybody->anyonex1
+E-W-06: no beneficial swaps remain
+  adventure->escapadex2, dream->reveriex2, incidents->eventsx1, leaning->incliningx1, swept->clearedx1, snatch->grabx1, sitting->perchedx1, listlessly->idlyx1
+E-W-07: no beneficial swaps remain
+  schoolmaster->tutorx1, traditions->customsx1, honour->distinctionx1, capable->ablex1, heroic->valiantx1, repugnant->repellentx1
+E-W-08: no beneficial swaps remain
+  asked->inquiredx2, forgot->overlookedx1, return->exchangex1, case->matterx1, brilliant->jewelx1, sparkled->glitteredx1, confide->disclosex1, chronicle->recordx1
+E-W-09: no beneficial swaps remain
+  clear->plainx2, keenly->sharplyx1, ready->willingx1, tell->relatex1, several->variousx1, cellar->basementx1, business->matterx1
+E-W-10: no beneficial swaps remain
+  really->genuinelyx2, answered->repliedx1, firmly->resolutelyx1, nicely->wellx1, inspect->reviewx1, ladies->womenx1, word->remarkx1, face->visagex1, refusal->declinex1, books->recordsx1, asked->inquiredx1
