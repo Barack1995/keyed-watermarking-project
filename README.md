@@ -4,8 +4,8 @@ This project has a detector, a small detection service, some attacks, and a poli
 
 ## Team
 - Person A: Barack NIYONKURU - word rules, detector, service
-- Person B: Sylvain NDAYISHIMIYE - passages, measurements, Attacks 1-2
-- Person C: Raiyan ASHRAF - threat model, Attack 3, policy memo
+- Person B: Sylvain NDAYISHIMIYE - passages, measurements
+- Person C: Raiyan ASHRAF - threat model, Attacks 1-3, policy memo
 
 ## How to run
 
@@ -221,9 +221,15 @@ Relevant commits:
 - https://github.com/Barack1995/keyed-watermarking-project/commit/fbc21d5
 - https://github.com/Barack1995/keyed-watermarking-project/commit/9cb2f70
 
-**Raiyan Ashraf:** Developed the security analysis from 21 research papers, linking published watermarking methods and attacks to our implementation. Compared Kirchenbauer et al.'s generation-time watermarking with our word-substitution scheme (embedding, detection statistics, text quality, repetition and security). Assessed nine techniques (blind paraphrasing, detector- and key-guided substitution, learning from public watermarked text, repeated-word color probing, look-alike characters, zero-width splitting, insertion-based dilution and guessed-word repetition) and organized them into the six threat scenarios, covering attacker capabilities, query costs, editing effort, quality risks and defenses. Prepared the literature reviews, threat table and design discussions on key distribution, context dependence and digital signatures, separating literature findings, implementation-derived calculations and untested predictions. Discussed attacks and trade-offs with teammates and gave feedback on the report. Helped with the early implementation of the key, word colors, detector and calibration scoring, added the cited papers and report materials to the repository, and organized the paper files under data/paper.
+**Raiyan Ashraf:** Developed the security analysis from 21 research papers, linking published watermarking methods and attacks to our implementation. Compared Kirchenbauer et al.'s generation-time watermarking with our word-substitution scheme (embedding, detection statistics, text quality, repetition and security). Assessed nine techniques (blind paraphrasing, detector- and key-guided substitution, learning from public watermarked text, repeated-word color probing, look-alike characters, zero-width splitting, insertion-based dilution and guessed-word repetition) and organized them into the six threat scenarios, covering attacker capabilities, query costs, editing effort, quality risks and defenses. Prepared the literature reviews, threat table and design discussions on key distribution, context dependence and digital signatures, separating literature findings, implementation-derived calculations and untested predictions. Discussed attacks and trade-offs with teammates and gave feedback on the report. Helped with the early implementation of the key, word colors, detector and calibration scoring, added the cited papers and report materials to the repository, and organized the paper files under data/paper. I own all three attacks and the policy memo. Attack 1 (removing the watermark with detector queries): word substitution and character-change tests. Attack 2 (forging a watermark with the key): `attacks/attack2/attack2.py` computes word colors locally from the key, swaps red words for green synonyms from the vetted replacement map (`attacks/attack3/data/replacements.json`, which I extended to all 10 passages), and uses zero queries. Attack 3 (forging a watermark with detector queries): the attack code, the experiment driver, color learning from repeated-word queries, the leak demonstration, and the A/B/C service-configuration runs. Policy memo: the deployment recommendation, built from the error measurements and attack results.
 
 Relevant commits:
 - https://github.com/Barack1995/keyed-watermarking-project/commit/9fd7fa4
 - https://github.com/Barack1995/keyed-watermarking-project/commit/22a9b45
 - https://github.com/Barack1995/keyed-watermarking-project/commit/7f3f689
+- https://github.com/Barack1995/keyed-watermarking-project/commit/47a6d6a
+- https://github.com/Barack1995/keyed-watermarking-project/commit/a2f9f99
+- https://github.com/Barack1995/keyed-watermarking-project/commit/cf39f67
+- https://github.com/Barack1995/keyed-watermarking-project/commit/7fd77aa
+- https://github.com/Barack1995/keyed-watermarking-project/commit/6aa3305
+- https://github.com/Barack1995/keyed-watermarking-project/commit/a1f1dad
