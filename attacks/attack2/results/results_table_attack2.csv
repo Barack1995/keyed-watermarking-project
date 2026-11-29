@@ -1,0 +1,11 @@
+passage,eligible,flagged,start_score,final_score,changed_words,queries,quality_review
+E-W-01,True,False,0.5619,0.5905,3,0,pending
+E-W-02,True,True,0.5564,0.6015,6,0,pending
+E-W-03,True,False,0.4378,0.6000,30,0,pending
+E-W-04,True,False,0.4894,0.5532,9,0,pending
+E-W-05,True,False,0.4407,0.5593,14,0,pending
+E-W-06,True,False,0.4904,0.5865,10,0,pending
+E-W-07,True,False,0.4691,0.5062,6,0,pending
+E-W-08,True,False,0.5000,0.5849,9,0,pending
+E-W-09,True,False,0.5043,0.5726,8,0,pending
+E-W-10,True,False,0.4495,0.5596,12,0,pending
