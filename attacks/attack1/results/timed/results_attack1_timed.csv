@@ -1,0 +1,5 @@
+variant,requests,rejections,flagged_after,changed_units,elapsed_sec
+word_substitution,10,0,False,4,0.1872
+char_case,1,0,True,66,0.0179
+char_punct,1,0,False,32,0.0179
+char_zwsp,1,0,False,32,0.0182
