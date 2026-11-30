@@ -285,7 +285,7 @@ Relevant commits:
 - https://github.com/Barack1995/keyed-watermarking-project/commit/7f3f689
 - https://github.com/Barack1995/keyed-watermarking-project/commit/666a127
 
-**Raiyan Ashraf (Milestone 2):** I wrote all three attacks and led the policy memo (details and results in `attacks/README.md`). Attack 1 (remove the watermark with detector queries, `attacks/attack1/`): I wrote the query-only attack code (word swaps guided by the detector score, plus letter case, punctuation inside words, and zero-width characters), the referee runner, and the key-side builder for one labeled made-up example, because our 10 real watermarked outputs failed the Milestone 1 quality check. I wrote my predictions before running it. Attack 2 (forge a watermark with the key, `attacks/attack2/`): it works out word colors with the key, swaps red words for green synonyms from the checked word list, sends zero queries, and runs on all 10 passages; I extended the word list to E-W-06 to E-W-10. Attack 3 (forge a watermark with detector queries, `attacks/attack3/`): I wrote the attack code with its color-learning step, the experiment driver, the color-leak demo, and the runs for service configurations A, B and C. Policy memo: I wrote the advice to the operator, based on our error measurements and attack results.
+**Raiyan Ashraf (Milestone 2):** I wrote all three attacks and led the policy memo (details and results in `attacks/README.md`). Attack 1 (remove the watermark with detector queries, `attacks/attack1/`): I wrote the query-only attack code (word swaps guided by the detector score, plus letter case, punctuation inside words, and zero-width characters), the referee runner, and the key-side builder for one labeled made-up example, because our 10 real watermarked outputs failed the Milestone 1 quality check. I wrote my predictions before running it. Attack 2 (forge a watermark with the key, `attacks/attack2/`): it works out word colors with the key, swaps red words for green synonyms from the checked word list, sends zero queries, and runs on all 10 passages; I extended the word list to E-W-06 to E-W-10. Attack 3 (forge a watermark with detector queries, `attacks/attack3/`): I wrote the attack code with its color-learning step, the experiment driver, the color-leak demo, and the runs for service configurations A, B and C. I also added timed reruns of Attacks 1 and 2 with a 15-minute editing limit (`run_attack1_timed.py`, `run_attack2_timed.py`, results in the `timed/` folders); neither limit is reached. Policy memo: I wrote the advice to the operator, based on our error measurements and attack results.
 
 Relevant commits:
 - https://github.com/Barack1995/keyed-watermarking-project/commit/47a6d6a
@@ -296,5 +296,8 @@ Relevant commits:
 - https://github.com/Barack1995/keyed-watermarking-project/commit/a1f1dad
 - https://github.com/Barack1995/keyed-watermarking-project/commit/c9b2d9a
 - https://github.com/Barack1995/keyed-watermarking-project/commit/6f3938e
+- https://github.com/Barack1995/keyed-watermarking-project/commit/dd8b9f9
+- https://github.com/Barack1995/keyed-watermarking-project/commit/184c0ac
 - https://github.com/Barack1995/keyed-watermarking-project/commit/064205d
 - https://github.com/Barack1995/keyed-watermarking-project/commit/b186f75
+- https://github.com/Barack1995/keyed-watermarking-project/commit/f5718c2
