@@ -1,0 +1,5 @@
+variant,hidden_score_before,hidden_score_after,hidden_flagged_after,total_words_before,total_words_after
+word_substitution,0.6515,0.5909,False,66,66
+char_case,0.6515,0.6515,True,66,66
+char_punct,0.6515,0.4694,False,66,98
+char_zwsp,0.6515,0.4694,False,66,98
