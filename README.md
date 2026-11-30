@@ -4,7 +4,7 @@ This project has a detector, a small detection service, some attacks, and a poli
 
 ## Team
 - Person A: Barack NIYONKURU - word rules, detector, service
-- Person B: Sylvain NDAYISHIMIYE - passages, measurements
+- Person B: Sylvain NDAYISHIMIYE - passages, measurements, service log and rate limit
 - Person C: Raiyan ASHRAF - threat model, Attacks 1-3, policy memo
 
 ## How to run
@@ -159,6 +159,39 @@ read `secrets/key.bin` or `secrets/accounts.json`, or touch
 also use the key. Only the experiment driver may reset the service, move
 the fake clock or switch settings.
 
+### 7. The attacks (Milestone 2)
+
+You need step 6 first (accounts and `secrets/alice_token.txt`). Every attack
+saves its results in its own `results/` folder.
+
+**Attack 1: remove the watermark with detector queries.** None of our 10
+real watermarked outputs passed the Milestone 1 quality check, so we show
+this attack on one labeled made-up example:
+
+    python attacks/attack1/build_example.py
+    python attacks/attack1/run_attack1.py
+
+**Attack 2: forge a watermark with the key** (10 unmarked originals, no queries):
+
+    python attacks/attack2/attack2.py
+
+**Attack 3: forge a watermark with detector queries** (5 chosen originals,
+service configurations A, B and C):
+
+    python driver.py leak     # shows how a repeated word leaks its color
+    python driver.py          # runs configurations A, B and C
+
+To get the same scores as ours, you need our key in `secrets/key.bin`.
+With a new key, all word colors change, so the numbers will be different.
+
+**Quality checks:** a teammate who did not edit the texts checked every
+output (is the meaning the same? is it easy to read?). The answers are in
+`attacks/attack1/results/quality_review_attack1.csv`,
+`attacks/attack2/results/quality_review_attack2.csv` and
+`attacks/attack3/results/quality_review.csv`.
+
+More details, access rules and results: `attacks/README.md`.
+
 ### Helper tool
 
 `watermark_helper.py` was used for manual watermarking (version v1):
@@ -215,6 +248,21 @@ Relevant commits:
 - https://github.com/Barack1995/keyed-watermarking-project/commit/933cd42
 - https://github.com/Barack1995/keyed-watermarking-project/commit/7cd71f1
 
+**Barack Niyonkuru (Milestone 2):** I built the service that sits in front of our detector: the test accounts and random tokens, the role checks (submitter and auditor), the two answer modes (score or decision only), the main function that runs every check in order, and the command-line client. I added the switches the driver uses to change between configurations A, B and C. I wrote the demos that show the service rejects bad tokens, blocks actions a role cannot do, keeps the rate limit after a restart, and hides scores in binary mode. I wrote the README steps for the service and the attacks, the service part of the report, and guides to help my teammates use the service. I did the quality check of every attack output (Attacks 1, 2 and 3). I also checked and merged the team's changes on GitHub.
+
+Relevant commits:
+- https://github.com/Barack1995/keyed-watermarking-project/commit/56e677c
+- https://github.com/Barack1995/keyed-watermarking-project/commit/3b585f6
+- https://github.com/Barack1995/keyed-watermarking-project/commit/a1d0171
+- https://github.com/Barack1995/keyed-watermarking-project/commit/041b4c2
+- https://github.com/Barack1995/keyed-watermarking-project/commit/786982f
+- https://github.com/Barack1995/keyed-watermarking-project/commit/6e91765
+- https://github.com/Barack1995/keyed-watermarking-project/commit/146bd33
+- https://github.com/Barack1995/keyed-watermarking-project/commit/d848896
+- https://github.com/Barack1995/keyed-watermarking-project/commit/0b973ee
+- https://github.com/Barack1995/keyed-watermarking-project/commit/062e34d
+- https://github.com/Barack1995/keyed-watermarking-project/commit/0180a05
+
 **Sylvain Ndayishimiye:** I found the eight free books on Project Gutenberg and made the list of books. I made the 315 passages with make_passages.py and split them into the calibration and evaluation sets. I kept each book in only one set. I chose the 5 passages for Attack 3 before any scoring. I checked the quality of the watermarked passages: I compared each one with its original, without seeing the scores, and wrote down if the meaning stayed the same and if it was easy to read. I also added the evaluation files to GitHub.
 
 Relevant commits:
@@ -222,7 +270,12 @@ Relevant commits:
 - https://github.com/Barack1995/keyed-watermarking-project/commit/fbc21d5
 - https://github.com/Barack1995/keyed-watermarking-project/commit/9cb2f70
 
-**Raiyan Ashraf:** Developed the security analysis from 21 research papers, linking published watermarking methods and attacks to our implementation. Compared Kirchenbauer et al.'s generation-time watermarking with our word-substitution scheme (embedding, detection statistics, text quality, repetition and security). Assessed nine techniques (blind paraphrasing, detector- and key-guided substitution, learning from public watermarked text, repeated-word color probing, look-alike characters, zero-width splitting, insertion-based dilution and guessed-word repetition) and organized them into the six threat scenarios, covering attacker capabilities, query costs, editing effort, quality risks and defenses. Prepared the literature reviews, threat table and design discussions on key distribution, context dependence and digital signatures, separating literature findings, implementation-derived calculations and untested predictions. Discussed attacks and trade-offs with teammates and gave feedback on the report. Helped with the early implementation of the key, word colors, detector and calibration scoring, added the cited papers and report materials to the repository, and organized the paper files under data/paper. I wrote all three attacks and own the policy memo (details and results in `attacks/README.md`). Attack 1 (remove the watermark with detector queries, `attacks/attack1/`): the query-only attack code (word substitution guided by the detector score, plus letter-case, in-word punctuation and zero-width character changes), the referee runner, and the key-side builder for one labeled artificial example, because the 10 real watermarked outputs failed the Milestone 1 quality check. I wrote the predictions before running it. Attack 2 (forge a watermark with the key, `attacks/attack2/`): computes word colors locally from the key, swaps red words for green synonyms from the vetted replacement map, makes zero queries, and runs on all 10 passages; I extended the replacement map to E-W-06 to E-W-10. Attack 3 (forge a watermark with detector queries, `attacks/attack3/`): the attack code with smart color preparation, the experiment driver, the color-disclosure demonstration, and the A/B/C service-configuration runs. Policy memo: the deployment recommendation, built from the error measurements and attack results.
+**Sylvain Ndayishimiye (Milestone 2):** I added the request log, the rate limit (with counters saved in a file), and the clock (real or fake time) for the service.
+
+Relevant commits:
+- https://github.com/Barack1995/keyed-watermarking-project/commit/7f1f341
+
+**Raiyan Ashraf:** I did the security analysis using 21 research papers and linked the published watermarking methods and attacks to our project. I compared Kirchenbauer et al.'s watermark (added while the text is generated) with our word-swap watermark: how the signal is added, how it is detected, text quality, repeated words, and security. I looked at nine attack techniques (for example blind paraphrasing, swaps guided by the detector or the key, repeating one word to learn its color, look-alike characters, and zero-width characters) and sorted them into the six threat-model cells, with the attacker's abilities, number of queries, editing effort, quality risks and defenses. I wrote the reading notes, the threat table, and the parts on key distribution, context dependence and digital signatures, and I kept findings from papers, our own calculations, and untested predictions apart. I talked through attacks with my teammates and gave feedback on the report. I helped early on with the key, word colors, detector and calibration scoring, added the cited papers and report files to the repository, and put the papers in data/paper.
 
 Relevant commits:
 - https://github.com/Barack1995/keyed-watermarking-project/commit/9fd7fa4
@@ -231,6 +284,10 @@ Relevant commits:
 - https://github.com/Barack1995/keyed-watermarking-project/commit/0da4e37
 - https://github.com/Barack1995/keyed-watermarking-project/commit/7f3f689
 - https://github.com/Barack1995/keyed-watermarking-project/commit/666a127
+
+**Raiyan Ashraf (Milestone 2):** I wrote all three attacks and led the policy memo (details and results in `attacks/README.md`). Attack 1 (remove the watermark with detector queries, `attacks/attack1/`): I wrote the query-only attack code (word swaps guided by the detector score, plus letter case, punctuation inside words, and zero-width characters), the referee runner, and the key-side builder for one labeled made-up example, because our 10 real watermarked outputs failed the Milestone 1 quality check. I wrote my predictions before running it. Attack 2 (forge a watermark with the key, `attacks/attack2/`): it works out word colors with the key, swaps red words for green synonyms from the checked word list, sends zero queries, and runs on all 10 passages; I extended the word list to E-W-06 to E-W-10. Attack 3 (forge a watermark with detector queries, `attacks/attack3/`): I wrote the attack code with its color-learning step, the experiment driver, the color-leak demo, and the runs for service configurations A, B and C. Policy memo: I wrote the advice to the operator, based on our error measurements and attack results.
+
+Relevant commits:
 - https://github.com/Barack1995/keyed-watermarking-project/commit/47a6d6a
 - https://github.com/Barack1995/keyed-watermarking-project/commit/a2f9f99
 - https://github.com/Barack1995/keyed-watermarking-project/commit/cf39f67
