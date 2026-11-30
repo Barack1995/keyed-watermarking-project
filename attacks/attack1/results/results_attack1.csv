@@ -1,0 +1,5 @@
+variant,flagged_after,queries,changed_units,notes
+word_substitution,False,10,4,changed_units = word occurrences replaced; demo: rate limit OFF
+char_case,True,1,66,changed_units = words altered; shared budget 100; demo: rate limit OFF
+char_punct,False,1,32,changed_units = words altered; shared budget 100; demo: rate limit OFF
+char_zwsp,False,1,32,changed_units = words altered; shared budget 100; demo: rate limit OFF
