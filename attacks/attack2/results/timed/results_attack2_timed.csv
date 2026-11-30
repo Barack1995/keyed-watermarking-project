@@ -1,0 +1,11 @@
+passage,flagged,changed_words,service_requests,elapsed_ms,within_15min
+E-W-01,False,3,0,0.824,True
+E-W-02,True,6,0,1.478,True
+E-W-03,False,30,0,7.631,True
+E-W-04,False,9,0,2.04,True
+E-W-05,False,14,0,1.911,True
+E-W-06,False,10,0,1.445,True
+E-W-07,False,6,0,1.656,True
+E-W-08,False,9,0,1.405,True
+E-W-09,False,8,0,1.311,True
+E-W-10,False,12,0,1.806,True
