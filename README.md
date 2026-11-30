@@ -227,7 +227,10 @@ Relevant commits:
 Relevant commits:
 - https://github.com/Barack1995/keyed-watermarking-project/commit/9fd7fa4
 - https://github.com/Barack1995/keyed-watermarking-project/commit/22a9b45
+- https://github.com/Barack1995/keyed-watermarking-project/commit/709cb20
+- https://github.com/Barack1995/keyed-watermarking-project/commit/0da4e37
 - https://github.com/Barack1995/keyed-watermarking-project/commit/7f3f689
+- https://github.com/Barack1995/keyed-watermarking-project/commit/666a127
 - https://github.com/Barack1995/keyed-watermarking-project/commit/47a6d6a
 - https://github.com/Barack1995/keyed-watermarking-project/commit/a2f9f99
 - https://github.com/Barack1995/keyed-watermarking-project/commit/cf39f67
@@ -236,3 +239,5 @@ Relevant commits:
 - https://github.com/Barack1995/keyed-watermarking-project/commit/a1f1dad
 - https://github.com/Barack1995/keyed-watermarking-project/commit/c9b2d9a
 - https://github.com/Barack1995/keyed-watermarking-project/commit/6f3938e
+- https://github.com/Barack1995/keyed-watermarking-project/commit/064205d
+- https://github.com/Barack1995/keyed-watermarking-project/commit/b186f75
