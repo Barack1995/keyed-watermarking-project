@@ -209,7 +209,7 @@ Notes on calibration and evaluation, with all results in tables:
 `results/calibration_notes.md` and `results/evaluation_notes.md`.
 Service demonstrations: `results/service_demo/`.
 Attack results and how to run each attack: `attacks/README.md`, `attacks/attack1/README.md`, `attacks/attack2/README.md`, `attacks/attack3/README.md`.
-The Milestone 1 report is in reports/.
+The reports are in reports/: the Milestone 1 report, the Milestone 2 report and the policy memo.
 
 ## Data sources
 
